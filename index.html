@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101613">
+  <meta name="description" content="Una experiencia navideña para Fran.">
+  <title>Para Fran · Navidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="is-locking">
+  <section class="midnight-lock" id="midnightLock" role="dialog" aria-modal="true" aria-labelledby="lockTitle" tabindex="-1">
+    <div class="lock-content">
+      <p class="lock-eyebrow">Una sorpresa para Fran</p>
+      <h1 id="lockTitle">Abre este regalo<br><em>a medianoche.</em></h1>
+      <p class="lock-message">La magia comienza cuando llegue las 12 de la noche.</p>
+      <div class="countdown" id="countdown" aria-live="polite" aria-label="Tiempo restante">
+        <div><strong id="countHours">00</strong><span>Horas</span></div>
+        <div><strong id="countMinutes">00</strong><span>Minutos</span></div>
+        <div><strong id="countSeconds">00</strong><span>Segundos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="Ir al inicio">F<span>.</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#recuerdos">Recuerdos</a>
+      <a href="#bariloche">Bariloche</a>
+      <a href="#carta">La carta</a>
+      <a href="#final">Final</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">
+      <span class="sound-indicator" aria-hidden="true"></span>
+      <span id="soundLabel">Activar sonido</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Una pequeña sorpresa navideña</p>
+        <p class="hero-recipient">Para Fran</p>
+        <h1 id="heroTitle">Un regalo<br><em>para descubrir.</em></h1>
+        <p class="hero-note">Hecho para abrirse despacio.</p>
+        <button class="button button-gold" id="openGift" type="button">
+          <span>Abrir el regalo</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-halo"></div>
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="gift-3d" id="gift3d">
+          <div class="gift-shadow"></div>
+          <div class="gift-box">
+            <div class="gift-front"></div>
+            <div class="gift-side"></div>
+            <div class="gift-ribbon"></div>
+            <div class="gift-lid">
+              <span class="gift-lid-ribbon"></span>
+              <span class="gift-bow gift-bow-left"></span>
+              <span class="gift-bow gift-bow-right"></span>
+              <span class="gift-bow-knot"></span>
+            </div>
+          </div>
+          <span class="gift-spark gift-spark-one"></span>
+          <span class="gift-spark gift-spark-two"></span>
+          <span class="gift-spark gift-spark-three"></span>
+        </div>
+        <span class="hero-art-caption">24 · XII</span>
+      </div>
+
+      <a class="scroll-cue" href="#recuerdos">
+        <span class="scroll-cue-line"></span><span>Desliza para explorar</span>
+      </a>
+      <span class="hero-index" aria-hidden="true">01 / 05</span>
+    </section>
+
+    <section class="memories section-shell section-pad" id="recuerdos" aria-labelledby="memoriesTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Un álbum por completar</p>
+        <h2 id="memoriesTitle">Pequeños instantes,<br><em>grandes recuerdos.</em></h2>
+        <p class="section-intro">Cada espacio espera una foto y esas palabras que solo vos podrías elegir.</p>
+      </div>
+
+      <div class="memory-controls reveal">
+        <span class="section-count"><span id="currentMemory">01</span> <span>/</span> <span id="totalMemories">04</span></span>
+        <div class="carousel-controls">
+          <button class="circle-button" type="button" data-scroll="previous" aria-label="Ver recuerdos anteriores">←</button>
+          <button class="circle-button" type="button" data-scroll="next" aria-label="Ver recuerdos siguientes">→</button>
+        </div>
+      </div>
+
+      <div class="memory-track" id="memoryTrack" aria-label="Galería de recuerdos">
+        <article class="memory-card reveal" data-memory="memory-1">
+          <label class="photo-slot has-photo" for="photo-1">
+            <span class="photo-placeholder"><span class="photo-plus" aria-hidden="true">+</span><span>Agregar foto</span></span>
+            <input class="photo-input" id="photo-1" type="file" accept="image/*" aria-label="Elegir foto para el recuerdo 1">
+          </label>
+          <div class="memory-caption">
+            <p class="field-label">Texto de este recuerdo</p>
+            <p class="memory-text">Una foto, mil recuerdos y una amistad que espero que nos acompañe por muchos años más. Bariloche siempre va a tener algo nuestro. 💜</p>
+          </div>
+          <span class="polaroid-index">01</span>
+        </article>
+        <article class="memory-card reveal" data-memory="memory-2">
+          <label class="photo-slot has-photo" for="photo-2">
+            <span class="photo-placeholder"><span class="photo-plus" aria-hidden="true">+</span><span>Agregar foto</span></span>
+            <input class="photo-input" id="photo-2" type="file" accept="image/*" aria-label="Elegir foto para el recuerdo 2">
+          </label>
+          <div class="memory-caption">
+            <p class="field-label">Texto de este recuerdo</p>
+            <p class="memory-text">Un capítulo que terminó, un montón de recuerdos y una amistad que espero que siga creciendo con los años. 💜</p>
+          </div>
+          <span class="polaroid-index">02</span>
+        </article>
+        <article class="memory-card reveal" data-memory="memory-3">
+          <label class="photo-slot has-photo" for="photo-3">
+            <span class="photo-placeholder"><span class="photo-plus" aria-hidden="true">+</span><span>Agregar foto</span></span>
+            <input class="photo-input" id="photo-3" type="file" accept="image/*" aria-label="Elegir foto para el recuerdo 3">
+          </label>
+          <div class="memory-caption">
+            <p class="field-label">Texto de este recuerdo</p>
+            <p class="memory-text">Vacaciones, mil anécdotas y una de esas amistades que hacen que cualquier lugar sea especial. 💜</p>
+          </div>
+          <span class="polaroid-index">03</span>
+        </article>
+        <article class="memory-card reveal" data-memory="memory-4">
+          <label class="photo-slot has-photo" for="photo-4">
+            <span class="photo-placeholder"><span class="photo-plus" aria-hidden="true">+</span><span>Agregar foto</span></span>
+            <input class="photo-input" id="photo-4" type="file" accept="image/*" aria-label="Elegir foto para el recuerdo 4">
+          </label>
+          <div class="memory-caption">
+            <p class="field-label">Texto de este recuerdo</p>
+            <p class="memory-text">Bariloche nos regaló momentos que el tiempo podrá alejar, pero nunca borrar. Y qué lindo haberlos vivido juntos. 💜</p>
+          </div>
+          <span class="polaroid-index">04</span>
+        </article>
+      </div>
+      <p class="save-hint">Las fotos elegidas se muestran durante esta visita.</p>
+    </section>
+
+    <section class="bariloche section-shell section-pad" id="bariloche" aria-labelledby="barilocheTitle">
+      <div class="bariloche-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Un lugar especial</p>
+        <h2 id="barilocheTitle">Bariloche,<br><em>bajo la nieve.</em></h2>
+        <p class="field-label bariloche-label">Un texto para este lugar</p>
+        <p class="bariloche-text" id="barilocheText">Bariloche fue mucho más que un viaje, fue uno de esos momentos que quedan guardados para siempre. Las noches, las risas, las boludeces, las aventuras y cada recuerdo hicieron que nuestra amistad se volviera todavía más especial. Ojalá algún día volvamos a vivir algo así, porque hay momentos que pasan, pero las personas con las que los vivís hacen que nunca se olviden. 💜</p>
+      </div>
+      <div class="snow-globe-scene reveal">
+        <div class="globe-shadow"></div>
+        <div class="snow-globe" aria-label="Paisaje invernal de montañas y pinos">
+          <div class="globe-shine"></div>
+          <div class="globe-night"></div>
+          <div class="globe-moon"></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="globe-forest">
+            <span class="pine pine-one"></span><span class="pine pine-two"></span>
+            <span class="pine pine-three"></span><span class="pine pine-four"></span>
+            <span class="pine pine-five"></span>
+          </div>
+          <div class="globe-photo-slot has-photo" role="img" aria-label="Foto de Bariloche"></div>
+          <div class="globe-snow" aria-hidden="true"></div>
+          <div class="globe-base"></div>
+        </div>
+        <p class="globe-caption">Un paisaje para completar con tus recuerdos</p>
+      </div>
+    </section>
+
+    <section class="letter-section section-shell section-pad" id="carta" aria-labelledby="letterTitle">
+      <div class="letter-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Cuando quieras abrirla</p>
+        <h2 id="letterTitle">Un sobre.<br><em>Tus palabras.</em></h2>
+      </div>
+      <div class="envelope-wrap reveal">
+        <button class="envelope-button" id="envelopeButton" type="button" aria-expanded="false" aria-controls="letterPaper">
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-back"></span><span class="envelope-paper"></span>
+            <span class="envelope-front"></span><span class="envelope-flap"></span>
+            <span class="envelope-seal">F</span>
+          </span>
+          <span class="envelope-hint" id="envelopeHint">Abrir el sobre</span>
+        </button>
+      </div>
+      <div class="letter-paper" id="letterPaper" aria-hidden="true" inert>
+        <p class="letter-date">Una carta para Fran</p>
+        <div class="letter-copy" id="letterText">
+          <p>Fran, feliz Navidad, lokura 💜</p>
+          <p>A veces pasa el tiempo y uno no se da cuenta de lo importante que se vuelven algunas personas hasta que mira para atrás y se da cuenta de todo lo que compartió con ellas.</p>
+          <p>Me alegra mucho que nuestros caminos se hayan cruzado y que, entre tantas cosas, haya nacido esta amistad. Una amistad con risas, cargadas, momentos lindos y también esos días en los que, aunque no digamos demasiado, sabemos que estamos.</p>
+          <p>Ojalá pase el tiempo, cambiemos, crezcamos y vivamos mil cosas más, pero que nunca perdamos esto que tenemos. Que siempre nos quede la confianza para hablar, las ganas de reírnos y la tranquilidad de saber que podemos contar el uno con el otro.</p>
+          <p>Gracias por formar parte de mi vida y por todos los momentos que, quizás sin darte cuenta, hiciste especiales.</p>
+          <p>Te quiero mucho, loca. Y espero que esta sea una de tantas Navidades en las que todavía tengamos un montón de historias por compartir.</p>
+          <p class="letter-signoff"><strong>Feliz Navidad, mi lokura favorita.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section section-shell section-pad" id="final" aria-labelledby="finalTitle">
+      <div class="final-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> El último detalle</p>
+        <h2 id="finalTitle">Que la magia<br><em>te acompañe.</em></h2>
+        <p class="section-intro">Toca la estrella para dejar tu deseo final.</p>
+      </div>
+      <div class="final-tree-scene reveal">
+        <div class="tree-glow"></div>
+        <div class="tree-star-wrap"><button class="tree-star" id="treeStar" type="button" aria-label="Revelar el mensaje final" aria-expanded="false" aria-controls="finalMessage">✦</button></div>
+        <div class="christmas-tree">
+          <span class="tree-tier tier-one"></span><span class="tree-tier tier-two"></span>
+          <span class="tree-tier tier-three"></span><span class="tree-tier tier-four"></span>
+          <span class="tree-trunk"></span>
+          <i class="tree-light light-one"></i><i class="tree-light light-two"></i>
+          <i class="tree-light light-three"></i><i class="tree-light light-four"></i>
+          <i class="tree-light light-five"></i><i class="tree-light light-six"></i>
+          <i class="tree-light light-seven"></i><i class="tree-light light-eight"></i>
+        </div>
+        <div class="final-message" id="finalMessage" aria-hidden="true" inert>
+          <label class="field-label" for="finalText">Tu mensaje final</label>
+          <!-- Escribe aquí el mensaje final personal. -->
+          <textarea id="finalText" data-save-key="final" placeholder=" " rows="3" aria-label="Escribe tu mensaje final"></textarea>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <span>Una Navidad para Fran</span><span class="footer-spark" aria-hidden="true">✦</span><a href="#inicio">Volver al inicio ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <audio id="ambientTrack" loop preload="none"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+-
